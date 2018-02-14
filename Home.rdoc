@@ -46,3 +46,9 @@ Welcome to the python-orange-funbox wiki!
             else:
                 ipAddress = ""
             print "\t%s (%s) [%s] :: %s :: %s (%s)" % (name, DeviceType, json.dumps(host['Names'], sort_keys=True, separators=(',', ': ')), physAddress, ipAddress, Layer2Interface)
+
+6. Reconnect router
+    funbox.reconnect()
+
+7. Restart router
+    funbox.restart()

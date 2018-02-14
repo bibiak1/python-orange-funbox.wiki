@@ -52,3 +52,6 @@ Welcome to the python-orange-funbox wiki!
 
 7. Restart router
     funbox.restart()
+
+8. Check for upgrades
+    funbox.NMC.checkForUpgrades()

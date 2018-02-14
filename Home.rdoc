@@ -21,3 +21,28 @@ Welcome to the python-orange-funbox wiki!
         print("%20s: %16s" % (key, str(dsl0_stats['result']['status'][key])))
     for key in ['TxBytes', 'RxBytes']:
         print("%20s: %16s" % (key, str(wifi_stats['result']['data'][key])))
+
+4. Show all hosts defined on Orange FunBox
+    hosts = funbox.Hosts.getDevices()
+    for host in hosts['result']['status']:
+        name = host['hostName']
+        physAddress = host['physAddress']
+        if 'IPAddress' in host:
+            ipAddress = host['ipAddress']
+        else:
+            ipAddress = ""
+        print "\t%s [%s] :: %s :: %s" % (name, json.dumps(host['names'], sort_keys=True, separators=(',', ': ')), physAddress, ipAddress)
+
+5. Show all devices and connected hosts
+    for type in hosts['result']['status']:
+        print type + ' :::'
+        for host in hosts['result']['status'][type]:
+            name = host['Name']
+            DeviceType = host['DeviceType']
+            physAddress = host['PhysAddress']
+            Layer2Interface = host['Layer2Interface']
+            if 'IPAddress' in host:
+                ipAddress = host['IPAddress']
+            else:
+                ipAddress = ""
+            print "\t%s (%s) [%s] :: %s :: %s (%s)" % (name, DeviceType, json.dumps(host['Names'], sort_keys=True, separators=(',', ': ')), physAddress, ipAddress, Layer2Interface)

@@ -16,8 +16,8 @@ dsl0_stats = funbox.NeMo.Intf.dsl0.getDSLStats()
 wifi_stats = funbox.NMC.Wifi.getStats()
 
 for key in ['DownstreamCurrRate', 'UpstreamCurrRate']:
-	`print("%20s: %s" % (key, str(dsl_mibs['result']['status']['dsl']['dsl0'][key])))
+    print("%20s: %s" % (key, str(dsl_mibs['result']['status']['dsl']['dsl0'][key])))
 for key in ['TransmitBlocks', 'ReceiveBlocks']:
-	`print("%20s: %16s" % (key, str(dsl0_stats['result']['status'][key])))
+    print("%20s: %16s" % (key, str(dsl0_stats['result']['status'][key])))
 for key in ['TxBytes', 'RxBytes']:
-	`print("%20s: %16s" % (key, str(wifi_stats['result']['data'][key])))
+    print("%20s: %16s" % (key, str(wifi_stats['result']['data'][key])))

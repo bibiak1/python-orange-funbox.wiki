@@ -34,6 +34,7 @@ Welcome to the python-orange-funbox wiki!
         print "\t%s [%s] :: %s :: %s" % (name, json.dumps(host['names'], sort_keys=True, separators=(',', ': ')), physAddress, ipAddress)
 
 5. Show all devices and connected hosts
+    hosts = funbox.Devices.get()
     for type in hosts['result']['status']:
         print type + ' :::'
         for host in hosts['result']['status'][type]:
